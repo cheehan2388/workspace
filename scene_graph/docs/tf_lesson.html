@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>車子怎麼知道自己在哪</title>
+<meta name="claude:search" content="互動式圖解課程，分兩部共十二小課，說明 ROS 的 map、odom、base_link 座標系，以及里程計、TF、佔據格地圖、掃描比對和回環的程式怎麼實現。讀者拉滑桿看輪子打滑、對齊光達掃描、觀察比對分數。黃色標題區加上平面圖，也可稱為 TF 教學、里程計與 SLAM 入門。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+TC:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161a);--ink:light-dark(#15171c,#f1f1ee);--dim:light-dark(#555b66,#aeb4bf);--line:light-dark(#d9dce2,#3a3f49);--floor:light-dark(#f4f4f1,#1e2127);--wall:light-dark(#2b2f38,#c9ced8);--map:light-dark(#0d55d4,#7cabff);--odom:light-dark(#cf3812,#ff8a66);--car:#f2a81d;--table:light-dark(#d8c3a5,#5d4e3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Figtree,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.band>*{max-width:1160px;margin-inline:auto}
+header{background:#ffc93c;color:#15171c;color-scheme:light}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.15;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(25px,3.2vw,34px);line-height:1.3;font-weight:800;margin:0 0 10px;text-wrap:balance}
+h2 span{display:inline-block}
+section.band.part:nth-of-type(n){background:#ffc93c;color:#15171c;color-scheme:light}section.part:nth-of-type(n) svg{background:#fff}.part figcaption{color:#4a3a05}.part a,header a{color:inherit;font-weight:700}
+.flow{margin:0 0 14px;padding-left:1.5em}.flow li{padding:5px 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}nav .p{border-left:2px solid var(--line);margin-left:6px;padding-left:16px}
+dl{margin:0}dt{font:600 15px ui-monospace,Consolas,monospace;border-top:1px solid var(--line);padding-top:12px;overflow-wrap:anywhere}dd{margin:2px 0 12px}a{color:var(--map)}
+p{margin:0 0 14px;max-width:38em}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3.5vw,48px);align-items:center}
+section.band:nth-of-type(even){background:var(--floor)}
+figure{margin:0}
+svg{display:block;width:100%;background:var(--floor);border-radius:6px}
+section:nth-of-type(even) svg{background:var(--bg)}
+header svg{background:#fff}
+figcaption{font-size:14px;line-height:1.6;color:var(--dim);margin-top:8px}header figcaption{color:#4a3a05}
+nav{scrollbar-width:thin;position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding-inline:max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;padding:12px 10px}nav a:hover{text-decoration:underline}
+label{display:grid;grid-template-columns:6.5em minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:15px;min-height:44px}
+output{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+input[type=range]{width:100%;height:32px;accent-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+button.go,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--map);outline-offset:2px}
+.say{font-weight:600;min-height:3.5em;margin:10px 0 0}
+.m{color:var(--map);font-weight:700}.o{color:var(--odom);font-weight:700}
+.calc{font-variant-numeric:tabular-nums;margin:14px 0;padding:0;list-style:none}
+.calc li{padding:9px 0;border-top:1px solid var(--line)}.calc b{display:block;font-size:18px}
+pre{background:var(--ink);color:var(--bg);padding:14px 16px;border-radius:6px;overflow-x:auto;font:14px/1.8 ui-monospace,Consolas,monospace;margin:14px 0 10px}
+code{font:.92em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:600;padding:9px 0}
+.bar{height:14px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--map);width:0}
+.use{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 40px}.use h3{margin:14px 0 4px;font-size:19px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+
+<header class="band"><div class="two">
+<div><h1>車子怎麼知道自己在哪？</h1>
+<p>想像你閉著眼睛走路，靠<b>數步數</b>猜自己走到哪。短短幾步很準，被絆一下就全錯了。這是輪子里程計。</p>
+<p>然後你<b>睜開眼看一下牆</b>，發現「喔，我其實在這裡」，把位置改過來。這是 SLAM。</p>
+<p>車子兩件事一起做。第一部六小課講觀念，<a href="#impl">第二部</a>六小課講程式怎麼實現。每課只講一件事，幾乎都有圖可以動手拉。</p></div>
+<figure><svg id="hero" role="img" aria-label="房間平面圖：實心車是真正的位置，虛線車是里程計以為的位置，相差 1.07 公尺、48 度"></svg>
+<figcaption>撞到桌子後，里程計以為車子在虛線的位置。差距 1.07 m、48° 是你專案實測的數字；房間和路線是示意，車子畫大了約 3 倍。</figcaption></figure>
+</div></header>
+
+<nav aria-label="課程"><a href="#l1">1 箭頭怎麼讀</a><a href="#l2">2 輪子里程計</a><a href="#l3">3 漂移</a><a href="#l4">4 SLAM 修正</a><a href="#l5">5 兩者相乘</a><a href="#l6">6 為什麼要兩段</a><a href="#l7">小測驗</a><a href="#impl" class="p">第二部</a><a href="#s7">7 里程計程式</a><a href="#s8">8 TF 與時間</a><a href="#s9">9 畫地圖</a><a href="#s10">10 掃描比對</a><a href="#s11">11 反推</a><a href="#s12">12 回環</a><a href="#s13">自己調</a></nav>
+
+<section class="band" id="l1"><div class="two">
+<div><h2>1. 「A → B」就是：站在 A，看 B 在哪</h2>
+<p>先認識三個名字：</p>
+<p><b class="m">map</b>：地圖的原點，固定不動。<br><b class="o">odom</b>：里程計的原點，也就是車子開機的地方。<br><b>base_link</b>：車子本身，跟著車跑。</p>
+<p>所以 <b class="o">odom → base_link</b> 只是三個數字：往前多遠 (x)、往左多遠 (y)、車頭轉了幾度 (θ)。</p>
+<label for="ax">x 往前<input type="range" id="ax" min="-0.5" max="3" step="0.05" value="2"><output id="axo"></output></label>
+<label for="ay">y 往左<input type="range" id="ay" min="-1" max="1.6" step="0.05" value="0.8"><output id="ayo"></output></label>
+<label for="at">θ 左轉<input type="range" id="at" min="-180" max="180" step="5" value="30"><output id="ato"></output></label></div>
+<figure><svg id="f1" role="img" aria-label="odom 原點指向車子的箭頭，隨滑桿改變"></svg><figcaption>拉滑桿看看。只要有這三個數字，車子在哪、朝哪就完全確定了。一格 0.5 m。</figcaption></figure>
+</div></section>
+
+<section class="band" id="l2"><div class="two">
+<div><h2>2. 輪子里程計：數輪子轉了幾圈</h2>
+<p>你的車輪半徑 0.033 m，所以轉一圈走 2π × 0.033 ≈ <b>0.207 m</b>。左右輪相距 0.16 m。</p>
+<p>兩輪轉一樣多就直走；右輪轉比較多，車頭就往左偏。</p>
+<label for="wl">左輪（圈）<input type="range" id="wl" min="-4" max="4" step="0.1" value="2.6"><output id="wlo"></output></label>
+<label for="wr">右輪（圈）<input type="range" id="wr" min="-4" max="4" step="0.1" value="3.4"><output id="wro"></output></label>
+<div class="row"><button data-w="3,3">直走</button><button data-w="2.6,3.4">左彎</button><button data-w="-0.6,0.6">原地左轉</button></div>
+<ul class="calc" id="wc"></ul></div>
+<figure><svg id="f2" role="img" aria-label="車子依左右輪圈數走出的路線"></svg><figcaption>DiffDrive 外掛把這個計算一小段一小段累加，每秒發布 10 次，這就是 <b class="o">odom → base_link</b>。注意：它全程只看輪子，沒有看過外面。</figcaption></figure>
+</div></section>
+
+<section class="band" id="l3"><div class="two">
+<div><h2><span>3. 漂移：</span><span>輪子轉了，</span><span>車子卻沒走</span></h2>
+<p>車子撞到桌子，輪子在原地空轉。里程計只看得到輪子，所以照樣記成「又前進了」。</p>
+<p>更麻煩的是，<b>錯了就不會自己好</b>：之後每一步都從錯的位置、錯的方向繼續加上去。</p>
+<label for="tt">時間<input type="range" id="tt" min="0" max="1" step="0.005" value="0.3"><output id="tto"></output></label>
+<div class="row"><button class="go" id="play">從頭播放</button></div>
+<p class="say" id="ts" aria-live="polite"></p></div>
+<figure><svg id="f3" role="img" aria-label="真正的車與里程計以為的車在撞到桌子後分開"></svg><figcaption>實心車：真正的位置。<span class="o">虛線車</span>：里程計以為的位置。它以為自己直直穿過了桌子。</figcaption></figure>
+</div></section>
+
+<section class="band" id="l4"><div class="two">
+<div><h2><span>4. SLAM 修正：</span><span>把掃到的牆</span><span>對回地圖</span></h2>
+<p><span class="m">藍點</span>是光達現在掃到的牆。如果照里程計的位置來畫，藍點和地圖的牆對不起來，表示里程計錯了。</p>
+<p><b>換你當 slam_toolbox：</b>先轉，再移，讓藍點疊到牆上。</p>
+<label for="mr">旋轉<input type="range" id="mr" min="-90" max="90" step="1" value="0"><output id="mro"></output></label>
+<label for="mx">左右移<input type="range" id="mx" min="-1.2" max="1.2" step="0.01" value="0"><output id="mxo"></output></label>
+<label for="my">上下移<input type="range" id="my" min="-1.2" max="1.2" step="0.01" value="0"><output id="myo"></output></label>
+<div class="row"><button class="go" id="auto">讓 SLAM 來對</button><button id="reset">重來</button></div>
+<div class="bar"><i id="mb"></i></div>
+<p class="say" id="ms" aria-live="polite"></p></div>
+<figure><svg id="f4" role="img" aria-label="光達掃描點與房間牆壁的對齊練習"></svg><figcaption>對齊之後，車子真正的位置就知道了。slam_toolbox 再反推：「odom 的原點要搬到哪裡，車子才會剛好落在這裡？」答案就是 <b class="m">map → odom</b>。</figcaption></figure>
+</div></section>
+
+<section class="band" id="l5"><div class="two">
+<div><h2>5. 相乘：兩支箭頭接起來</h2>
+<p>「相乘」聽起來很難，其實就是<b>接力</b>：先從 map 走到 odom，再從 odom 走到車子。</p>
+<div class="row"><button id="b0" aria-pressed="false">修正前</button><button id="b1" aria-pressed="true">修正後</button></div>
+<p>來回按看看。<span class="o">紅箭頭</span>的長度從頭到尾沒變，SLAM 沒有去改里程計，只是把它的<b>起點搬走、轉個方向</b>。</p>
+<ul class="calc" id="mc"></ul></div>
+<figure><svg id="f5" role="img" aria-label="map 到 odom 的藍箭頭接上 odom 到車子的紅箭頭，終點是車子真正的位置"></svg><figcaption>藍箭頭長度和 1.07 m 不同，這是正常的：1.07 m 是<b>車子</b>的誤差，藍箭頭是 <b>odom 原點</b>搬了多遠。原點離車子遠，轉 48° 就會甩出去更多。</figcaption></figure>
+</div></section>
+
+<section class="band" id="l6"><div class="two">
+<div><h2><span>6. 為什麼不全部</span><span>交給 SLAM？</span></h2>
+<p>因為 SLAM 比較慢。照你的設定，車子要走大約 <b>0.5 m</b> 才比對一次，原地轉圈不算。就算用最高速 0.22 m/s 直走，也要 <b>2 秒以上</b>才修正一回。</p>
+<p>這段空檔，就由每 0.1 秒更新一次的里程計補上。</p>
+<p>所以一個負責<b>即時</b>，一個負責<b>不走偏</b>。修正的那一刻，位置會突然改變，這就是「偶爾會跳一下」。</p></div>
+<figure><svg id="f6" role="img" aria-label="只用里程計時誤差越來越大，兩者相乘時誤差每次修正後歸零"></svg><figcaption>示意圖，不是實測資料。灰色區段是輪子打滑的時候。SLAM 也不是萬能：一次滑太遠，或在長得都一樣的走廊，也可能對錯。</figcaption></figure></div>
+<div class="use"><div><h3>導航、記錄家具位置</h3><p>用 map → base_link。你的 <code>tools/home_tour.py</code> 就是這樣改的，之前只用 odom，後半段才會一直撞牆。</p></div>
+<div><h3>短時間內的平滑移動</h3><p>用 odom → base_link。它不會突然跳，適合算「剛剛這一秒動了多少」。</p></div></div>
+</section>
+
+<section class="band" id="l7"><div class="two" style="align-items:start">
+<div><h2>小測驗</h2>
+<details><summary>剛開機、車子還沒動，map → odom 是多少？</summary><p>差不多是 (0, 0, 0°)。兩個原點重疊，還沒有誤差要修正。</p></details>
+<details><summary>有人把車子抱起來，搬到隔壁房間。哪一段會馬上改變？</summary><p>兩段都不會。輪子沒轉，所以 odom → base_link 不變。要等 SLAM 比對成功，map → odom 才會改；搬太遠的話，很可能對不回來。</p></details>
+<details><summary>車子正常直走 0.3 m，哪一段在變？</summary><p>odom → base_link。還沒走滿 0.5 m，SLAM 通常還沒做下一次比對，map → odom 維持原值。</p></details></div>
+<div><h2>在你的模擬裡親眼看</h2><p>模擬跑起來後，開三個終端機，各跑一行，再讓車子走動：</p>
+<pre id="cmd">ros2 run tf2_ros tf2_echo odom base_link
+ros2 run tf2_ros tf2_echo map odom
+ros2 run tf2_ros tf2_echo map base_link</pre>
+<button data-copy="cmd">複製指令</button>
+<p style="margin-top:14px">第一個一直變，第二個大多不動、偶爾跳一下，第三個是前兩個接起來的結果。</p></div>
+</div></section>
+
+<section class="band part" id="impl"><div class="two">
+<div><h2>第二部：程式怎麼實現</h2>
+<p>前面講的是觀念，接下來看你的車上真正在跑什麼。內容對照你專案的設定檔，以及 Gazebo 和 slam_toolbox 的原始碼；程式片段有簡化，方便閱讀。</p>
+<p>每進來一筆光達資料，slam_toolbox 就照這個順序做：</p>
+<ol class="flow">
+<li>收到 <code>/scan</code>（每秒 5 次）</li>
+<li>查 TF：那一刻里程計說車在哪？<a href="#s8">第 8 課</a></li>
+<li>離上次比對還不到約 0.5 m？跳過</li>
+<li>掃描比對，找出真正位置 <a href="#s10">第 10 課</a></li>
+<li>存進位姿圖，檢查是否繞回老地方 <a href="#s12">第 12 課</a></li>
+<li>反推 map → odom <a href="#s11">第 11 課</a></li></ol>
+<p>另外有兩件事同時在背景跑：每 0.02 秒發布一次 map → odom，每 5 秒重畫一次地圖（<a href="#s9">第 9 課</a>）。</p></div>
+<figure><svg id="f0" role="img" aria-label="座標樹：map 到 odom 由 slam_toolbox 發布，odom 到 base_link 由 DiffDrive 發布，base_link 到光達和相機是固定值"></svg><figcaption>這叫 TF 樹。每一段只能由一個程式負責發布，所以 slam_toolbox 不直接發 map → base_link：base_link 已經有 odom 這個上層了。</figcaption></figure>
+</div></section>
+
+<section class="band" id="s7"><div class="two">
+<div><h2><span>7. 里程計的程式：</span><span>一小步一小步加</span></h2>
+<p>第 2 課算出「走了多遠 d、轉了多少 dθ」。但車子是邊走邊轉，要怎麼換成 x、y？</p>
+<p>最直覺的做法是「先直走一小段，再轉一點」。步子切得越細，越接近真正的弧線。</p>
+<label for="sn">切成幾步<input type="range" id="sn" min="1" max="40" step="1" value="4"><output id="sno"></output></label>
+<p class="say" id="ss" aria-live="polite"></p>
+<pre>d  = (右輪距離 + 左輪距離) / 2
+dθ = (右輪距離 - 左輪距離) / 0.16
+
+r  = d / dθ                # 弧線的半徑
+x += r * (sin(θ + dθ) - sin(θ))
+y -= r * (cos(θ + dθ) - cos(θ))
+θ += dθ
+
+# 直走時 dθ≈0，不能拿來除，改用：
+# x += d·cosθ，y += d·sinθ</pre></div>
+<figure><svg id="f7" role="img" aria-label="直線分段近似與真正弧線的比較"></svg><figcaption><span class="o">紅線</span>是切成小段直線的算法，粗灰線是真正的弧線。Gazebo 的 DiffDrive 直接用上面的弧線公式，所以模擬裡的誤差幾乎都來自輪子打滑，不是來自計算。</figcaption></figure>
+</div></section>
+
+<section class="band" id="s8"><div class="two">
+<div><h2><span>8. TF：</span><span>要問「哪個時間」的位置</span></h2>
+<p>TF 不只記住現在，你的 <code>object_mapper</code> 會保留最近 <b>30 秒</b>的位置。兩筆之間的時間用內插補出來：問 12.34 秒，就拿 12.3 和 12.4 秒那兩筆，取中間 40% 的地方。</p>
+<p>為什麼重要？YOLO 在 CPU 上看一張圖約 2 秒，這段時間車子可能還在轉。拉拉看：</p>
+<label for="dl">YOLO 花了<input type="range" id="dl" min="0" max="2" step="0.05" value="1.2"><output id="dlo"></output></label>
+<p class="say" id="ds" aria-live="polite"></p>
+<pre># object_mapper.py 的 _tf()，簡化版
+map_odom = lookup('map', 'odom', 最新)
+odom_cam = lookup('odom', 'camera_link',
+                  拍照時間)
+map_cam  = map_odom @ odom_cam</pre></div>
+<figure><svg id="f8" role="img" aria-label="用最新位置計算會把椅子放到錯的地方"></svg><figcaption>假設車子每秒左轉 45°、椅子在 2.5 m 外。map → odom 可以用最新的，因為它變很慢，而且車子停著時 slam_toolbox 不會更新它的時間，硬要查拍照時間反而查不到。</figcaption></figure>
+</div></section>
+
+<section class="band" id="s9"><div class="two">
+<div><h2><span>9. 地圖怎麼畫出來：</span><span>每一格都在投票</span></h2>
+<p>地圖是很多 5 cm 的小方格。每條光達射線會做兩件事：沿路經過的格子記一次「<b>穿過</b>」，最後打到的格子再記一次「<b>打中</b>」。</p>
+<p>圖裡第 4、5 次掃描時，有人剛好走過。拉滑桿看他會不會永遠留在地圖上：</p>
+<label for="gn">掃描次數<input type="range" id="gn" min="1" max="30" step="1" value="5"><output id="gno"></output></label>
+<p class="say" id="gs" aria-live="polite"></p>
+<pre>if 穿過次數 > 2:            # min_pass_through
+    if 打中 / 穿過 > 0.1:   # occupancy_threshold
+        格子 = 有東西
+    else:
+        格子 = 空的
+# 其他格子 = 未知</pre></div>
+<figure><svg id="f9" role="img" aria-label="佔據格地圖隨掃描次數變化"></svg><figcaption>深色：有東西。白底：空的。斜線：未知。所以路過的人會慢慢從地圖上消失，牆會留下來。</figcaption></figure>
+</div></section>
+
+<section class="band" id="s10"><div class="two">
+<div><h2><span>10. 掃描比對：</span><span>全部試一遍，挑最高分</span></h2>
+<p>第 4 課你是用眼睛對，程式是用<b>暴力搜尋</b>：以里程計的猜測為中心，每個位置、每個角度都擺擺看，算分數。</p>
+<p>分數怎麼算？先把牆「抹糊」，離牆越近分數越高，再把所有光達點的分數平均。離猜測太遠的會稍微扣分。</p>
+<label for="sa">試這個角度<input type="range" id="sa" min="-20" max="20" step="2" value="-12"><output id="sao"></output></label>
+<div class="row"><button class="go" id="sweep">21 個角度全部試</button></div>
+<p class="say" id="sas" aria-live="polite"></p>
+<ul class="calc"><li>粗搜：每 2 cm、每 2° 試一次<b>26 × 26 × 21 = 14,196 種擺法</b></li><li>細搜：在最高分附近，每 1 cm、每 0.2° 再試<b>3 × 3 × 11 = 99 種擺法</b></li></ul></div>
+<figure><svg id="f10" role="img" aria-label="光達點以目前角度的最佳位置疊在牆上"></svg>
+<div class="pair"><div><svg id="f10b" role="img" aria-label="每個平移位置的分數熱度圖"></svg><figcaption>這個角度下，每個位置的分數，越藍越高。圈起來的是最高分。</figcaption></div><div><svg id="f10c" role="img" aria-label="每個角度的最高分長條圖"></svg><figcaption>每個角度的最高分。黑色是你現在選的。</figcaption></div></div>
+<figcaption><b>注意範圍：</b>你的設定只找 ±0.25 m、±20°。像第 4 課那樣一口氣差 1.07 m、48°，單獨一次比對是找不回來的，要靠沿路多次小修正。另外，它對的是最近最多 10 筆掃描，不是整張地圖。</figcaption></figure>
+</div></section>
+
+<section class="band" id="s11"><div class="two">
+<div><h2><span>11. 反推 map → odom：</span><span>倒著走回去</span></h2>
+<p>比對完，手上有兩個已知的東西：車子在地圖的哪裡，以及里程計說車子走了多遠。從車子<b>倒著走</b>里程計那一段，就會走到 odom 的原點。</p>
+<div class="row"><button data-k="1" aria-pressed="true">① 找到車子</button><button data-k="2" aria-pressed="false">② 倒著走</button><button data-k="3" aria-pressed="false">③ 得到答案</button></div>
+<p class="say" id="ks" aria-live="polite"></p>
+<pre id="npy">import numpy as np
+
+# 把 (x, y, 角度) 變成 3×3 矩陣
+def T(x, y, deg):
+    a = np.radians(deg)
+    c, s = np.cos(a), np.sin(a)
+    return np.array([[c, -s, x],
+                     [s,  c, y],
+                     [0,  0, 1]])
+
+# 掃描比對找到的
+map_base  = T(2.52, 0.86, 48)
+# 里程計說的
+odom_base = T(3.15, 0.00, 0)
+
+map_odom  = map_base @ np.linalg.inv(odom_base)
+print(map_odom.round(2))</pre>
+<button data-copy="npy">複製這段 Python</button></div>
+<figure><svg id="f11" role="img" aria-label="三個步驟：到車子、沿里程計倒退、得到 map 到 odom"></svg><figcaption>可以直接貼到 Python 跑：右上角兩個數字就是 (0.41, −1.48)，和第 5 課一樣。<code>@</code> 是矩陣相乘，<code>inv</code> 就是「倒著走」。矩陣把旋轉和平移包在一起，所以接力只要相乘就好。</figcaption></figure>
+</div></section>
+
+<section class="band" id="s12"><div class="two">
+<div><h2><span>12. 回環：</span><span>整條路一起修</span></h2>
+<p>每次比對還是會留一點點誤差，繞房子一圈就累積起來，牆變成兩層。</p>
+<p>所以 slam_toolbox 把每次的位置存成一個<b>點</b>，點和點之間連一條<b>線</b>，記錄「相對走了多少」。這就是位姿圖 (pose graph)。</p>
+<p>當它認出「這裡我來過」，就在頭尾加一條新的線，再重新調整<b>所有的點</b>，讓每條線都盡量滿足。</p>
+<div class="row"><button id="c0" aria-pressed="true">回環前</button><button id="c1" aria-pressed="false">回環後</button></div>
+<p class="say" id="cs" aria-live="polite"></p>
+<ul class="calc"><li>先找候選<b>離現在 3 m 內，至少連續 10 筆舊掃描</b></li><li>粗比對，再細比對<b>分數要超過 0.35，再達到 0.45</b></li><li>通過後，調整整張圖<b>交給 Ceres（最小平方求解器）</b></li></ul></div>
+<figure><svg id="f12" role="img" aria-label="繞房間一圈的軌跡，回環後頭尾接上，牆也對齊"></svg><figcaption>示意圖，誤差故意畫得比較大。門檻不能太低：認錯地方比沒認出來更糟，整張地圖會被拉歪。</figcaption></figure>
+</div></section>
+
+<section class="band" id="s13"><div class="two" style="align-items:start">
+<div><h2>想自己調，從這裡開始</h2>
+<p>都在 <code>src/scene_graph_pkg/config/slam_home.yaml</code>。一次只改一個，比較容易看出差別。</p>
+<dl>
+<dt>check_min_dist_and_heading_precisely</dt><dd>現在是 false，原地轉圈不會觸發比對。改成 true，轉滿 0.5 rad（約 29°）也會比對。</dd>
+<dt>minimum_travel_distance</dt><dd>現在 0.5。調小會更常修正，也更吃 CPU。</dd>
+<dt>correlation_search_space_dimension</dt><dd>現在 0.5，也就是 ±0.25 m。調大能救回滑更遠的情況，但更慢，也更容易對錯。</dd>
+<dt>loop_match_minimum_response_fine</dt><dd>現在 0.45。地圖常被拉歪就調高；繞回來總是接不上就調低。</dd></dl></div>
+<div><h2>第二部小測驗</h2>
+<details><summary>slam_toolbox 每 0.02 秒發布 map → odom，代表每 0.02 秒修正一次嗎？</summary><p>不是。大部分時候只是重複發布同一個值，要等下一次比對成功才會換新的。</p></details>
+<details><summary>椅子偶爾被記到牆外，最先該懷疑什麼？</summary><p>時間。先檢查算位置時用的是不是拍照那一刻的 odom → camera_link，而不是最新的。你的專案就踩過這個坑。</p></details>
+<details><summary>在很長、兩邊都是平牆的走廊，掃描比對會有什麼問題？</summary><p>沿著走廊方向，擺哪裡分數都差不多，程式分不出來，只能相信里程計。看第 10 課的熱度圖，那會變成一長條藍色，而不是一個點。</p></details></div>
+</div></section>
+
+<script>{
+const $=i=>document.getElementById(i),D=Math.PI/180,f=(n,d=2)=>{const s=n.toFixed(d);return (+s===0?(0).toFixed(d):s).replace('-','−')};
+const mul=(a,b)=>{const c=Math.cos(a[2]),s=Math.sin(a[2]);return[a[0]+c*b[0]-s*b[1],a[1]+s*b[0]+c*b[1],a[2]+b[2]]};
+const inv=a=>{const c=Math.cos(a[2]),s=Math.sin(a[2]);return[-c*a[0]-s*a[1],s*a[0]-c*a[1],-a[2]]};
+const lerp=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
+// world, metres; the map origin is where the car started
+const HIT=[1.95,0,0],BUMP=[1.85,.12,48*D],L=1;
+const TRUE=mul(BUMP,[L,0,0]);
+const SLIP=TRUE[0]+Math.sqrt(1.07**2-TRUE[1]**2)-HIT[0]-L;
+const ODOM=[HIT[0]+SLIP+L,0,0],CORR=mul(TRUE,inv(ODOM));
+const room=[[-.7,-2],[4.9,-2],[4.9,1.1],[3.9,1.1],[3.9,2],[-.7,2]];
+const walls=room.map((p,i)=>[p,room[(i+1)%room.length]]).concat([[[.9,2],[.9,1.1]]]);
+const at=t=>t<.5?[lerp([0,0,0],HIT,t/.5),lerp([0,0,0],HIT,t/.5)]:t<.65?[lerp(HIT,BUMP,(t-.5)/.15),[HIT[0]+SLIP*(t-.5)/.15,0,0]]:[mul(BUMP,[L*(t-.65)/.35,0,0]),[HIT[0]+SLIP+L*(t-.65)/.35,0,0]];
+const scan=[];
+for(let i=0;i<180;i++){const a=i*2*D,x=Math.cos(TRUE[2]+a),y=Math.sin(TRUE[2]+a);let best=8;
+ for(const[p,q]of walls){const ex=q[0]-p[0],ey=q[1]-p[1],d=x*ey-y*ex;if(Math.abs(d)<1e-9)continue;const wx=p[0]-TRUE[0],wy=p[1]-TRUE[1],r=(wx*ey-wy*ex)/d,u=(wx*y-wy*x)/d;if(r>0&&u>=0&&u<=1&&r<best)best=r}
+ if(best<8)scan.push([best*Math.cos(a),best*Math.sin(a),0])}
+// drawing
+const V=(id,x0,x1,y0,y1)=>{const el=$(id),W=el.clientWidth||600,s=W/(x1-x0),H=(y1-y0)*s;el.setAttribute('viewBox','0 0 '+W+' '+H);el.style.height=H+'px';return{el,s,W,H,x0,x1,y0,y1,X:x=>(x-x0)*s,Y:y=>(y1-y)*s,o:[]}};
+const end=v=>{v.el.innerHTML=v.o.join('')};
+const line=(v,a,b,c,w=2,ex='')=>v.o.push('<line x1="'+v.X(a[0])+'" y1="'+v.Y(a[1])+'" x2="'+v.X(b[0])+'" y2="'+v.Y(b[1])+'" stroke="'+c+'" stroke-width="'+w+'" '+ex+'/>');
+const text=(v,x,y,t,c='var(--ink)',an='middle',sz=14)=>v.o.push('<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+sz+'" font-weight="700" text-anchor="'+an+'" stroke="var(--halo,var(--bg))" stroke-width="4" stroke-linejoin="round" paint-order="stroke">'+t+'</text>');
+const arrow=(v,a,b,c,w=4)=>{const x1=v.X(a[0]),y1=v.Y(a[1]),x2=v.X(b[0]),y2=v.Y(b[1]),l=Math.hypot(x2-x1,y2-y1);if(l<6)return;const ux=(x2-x1)/l,uy=(y2-y1)/l,h=Math.min(l,w*3.2),bx=x2-ux*h,by=y2-uy*h,k=w*1.5;
+ v.o.push('<line x1="'+x1+'" y1="'+y1+'" x2="'+bx+'" y2="'+by+'" stroke="'+c+'" stroke-width="'+w+'"/><polygon points="'+[x2,y2,bx-uy*k,by+ux*k,bx+uy*k,by-ux*k]+'" fill="'+c+'"/>')};
+const axes=(v,p,name,c,dx=0,dy=20,len=.4)=>{arrow(v,p,mul(p,[len,0,0]),c,3);arrow(v,p,mul(p,[0,len,0]),c,3);v.o.push('<circle cx="'+v.X(p[0])+'" cy="'+v.Y(p[1])+'" r="5" fill="'+c+'"/>');if(name)text(v,v.X(p[0])+dx,v.Y(p[1])+dy,name,c)};
+const car=(v,p,ghost,k=1)=>{const pt=(x,y)=>{const q=mul(p,[x*k,y*k,0]);return v.X(q[0]).toFixed(1)+','+v.Y(q[1]).toFixed(1)},poly=(a,fill,ex='')=>v.o.push('<polygon points="'+a.map(q=>pt(...q)).join(' ')+'" fill="'+fill+'" '+ex+'/>');
+ const body=[[-.21,-.13],[.15,-.13],[.21,-.07],[.21,.07],[.15,.13],[-.21,.13]],w=s=>[[-.04,s*.14],[.14,s*.14],[.14,s*.19],[-.04,s*.19]];
+ if(ghost){poly(body,'none','stroke="var(--odom)" stroke-width="2.5" stroke-dasharray="5 4"');for(const s of[1,-1])poly(w(s),'var(--odom)','opacity=".6"');poly([[.15,0],[.02,.07],[.02,-.07]],'var(--odom)');return}
+ for(const s of[1,-1])poly(w(s),'var(--wall)');poly(body,'var(--car)');poly([[-.21,-.13],[.15,-.13],[.18,-.1],[-.21,-.06]],'#c67f08');poly([[.15,0],[.02,.07],[.02,-.07]],'#15171c')};
+const house=(v,table=true)=>{if(table){v.o.push('<rect x="'+v.X(2.2)+'" y="'+v.Y(.1)+'" width="'+.7*v.s+'" height="'+.9*v.s+'" rx="4" fill="var(--table)"/>');text(v,v.X(2.55),v.Y(-.52),'桌子')}
+ for(const[a,b]of walls)line(v,a,b,'var(--wall)',6,'stroke-linecap="round"')};
+const grid=(v,st)=>{for(let x=Math.ceil(v.x0/st)*st;x<=v.x1;x+=st)line(v,[x,v.y0],[x,v.y1],'var(--line)',1);for(let y=Math.ceil(v.y0/st)*st;y<=v.y1;y+=st)line(v,[v.x0,y],[v.x1,y],'var(--line)',1)};
+const path=(v,pts,c,ex='')=>v.o.push('<polyline points="'+pts.map(p=>v.X(p[0]).toFixed(1)+','+v.Y(p[1]).toFixed(1)).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="3" '+ex+'/>');
+const R=[-.9,5.1,-2.2,2.2],val=i=>+$(i).value;
+
+const hero=()=>{const v=V('hero',...R);v.el.style.setProperty('--halo','#fff');house(v);path(v,[[0,0],HIT,BUMP,TRUE],'var(--wall)');path(v,[[0,0],ODOM],'var(--odom)','stroke-dasharray="6 6"');
+ car(v,ODOM,1);car(v,TRUE);text(v,v.X(TRUE[0]),v.Y(TRUE[1]+.36),'真正在這裡');text(v,v.X(ODOM[0]+.28),v.Y(-.34),'以為在這裡','var(--odom)','start');text(v,v.X(0),v.Y(-.25),'出發點');end(v)};
+const l1=()=>{const p=[val('ax'),val('ay'),val('at')*D],v=V('f1',-1,3.6,-1.4,2);$('axo').value=f(p[0])+' m';$('ayo').value=f(p[1])+' m';$('ato').value=f(val('at'),0)+'°';
+ grid(v,.5);line(v,[0,0],[p[0],0],'var(--dim)',2,'stroke-dasharray="4 4"');line(v,[p[0],0],p,'var(--dim)',2,'stroke-dasharray="4 4"');axes(v,[0,0,0],'odom','var(--odom)',-28,20);car(v,p);arrow(v,[0,0],p,'var(--odom)',4);
+ if(Math.abs(p[0])>.3)text(v,v.X(p[0]/2),v.Y(0)+(p[1]<0?-8:20),'x');if(Math.abs(p[1])>.25)text(v,v.X(p[0])+12,v.Y(p[1]/2)+5,'y','var(--ink)','start');text(v,v.X(p[0]),v.Y(p[1]+.33),'base_link');end(v)};
+const l2=()=>{const l=val('wl'),r=val('wr'),c=2*Math.PI*.033,dl=l*c,dr=r*c,d=(dl+dr)/2,th=(dr-dl)/.16,v=V('f2',-.95,1.25,-.8,.8);$('wlo').value=f(l,1);$('wro').value=f(r,1);
+ const pts=[];let p=[0,0,0];for(let i=0;i<=120;i++){pts.push(p);p=mul(mul(p,[0,0,th/240]),mul([d/120,0,0],[0,0,th/240]))}p=pts[120];
+ grid(v,.2);axes(v,[0,0,0],'odom','var(--odom)',-28,20,.16);path(v,pts,'var(--odom)');car(v,p,0,.75);end(v);
+ $('wc').innerHTML='<li>走多遠 = 左右輪距離的平均<b>('+f(dl)+' + '+f(dr)+') ÷ 2 = '+f(d)+' m</b></li><li>轉多少 = 左右輪距離的差 ÷ 輪距<b>('+f(dr)+' − '+f(dl).replace(/^−(.*)/,'(−$1)')+') ÷ 0.16 = '+f(th)+' rad = '+f(th/D,0)+'°</b></li>'};
+const l3=()=>{const t=val('tt'),[a,b]=at(t),v=V('f3',...R);$('tto').value=f(t*100,0)+'%';house(v);const T=[],O=[];for(let i=0;i<=80;i++){const q=at(t*i/80);T.push(q[0]);O.push(q[1])}
+ path(v,T,'var(--wall)');path(v,O,'var(--odom)','stroke-dasharray="6 6"');const e=Math.hypot(a[0]-b[0],a[1]-b[1]);if(t>.5)line(v,a,b,'var(--ink)',1.5);car(v,b,1);car(v,a);if(t>.8)text(v,v.X((a[0]+b[0])/2)+10,v.Y((a[1]+b[1])/2),f(e)+' m','var(--ink)','start');end(v);
+ const ang=(a[2]-b[2])/D;$('ts').textContent=t<=.5?'還沒撞到。兩台車完全重疊，里程計很準。':t<.65?'撞到了！車頭被頂歪，輪子空轉。差距 '+f(e)+' m、'+f(ang,0)+'°，還在增加。':'車子已經離開桌子，但差距還在變大：'+f(e)+' m、'+f(ang,0)+'°。方向錯了，走越遠差越多。'};
+const dist=p=>{let m=9;for(const[a,b]of walls){const ex=b[0]-a[0],ey=b[1]-a[1],u=Math.max(0,Math.min(1,((p[0]-a[0])*ex+(p[1]-a[1])*ey)/(ex*ex+ey*ey)));m=Math.min(m,Math.hypot(p[0]-a[0]-u*ex,p[1]-a[1]-u*ey))}return m};
+const l4=()=>{const g=[ODOM[0]+val('mx'),val('my'),val('mr')*D],v=V('f4',-1.2,5.4,-2.6,2.6),c=mul(g,inv(ODOM));$('mro').value=f(val('mr'),0)+'°';$('mxo').value=f(val('mx'))+' m';$('myo').value=f(val('my'))+' m';
+ house(v,false);const P=scan.map(s=>mul(g,s)),ok=Math.round(100*P.filter(p=>dist(p)<.07).length/P.length);for(const p of P)v.o.push('<circle cx="'+v.X(p[0]).toFixed(1)+'" cy="'+v.Y(p[1]).toFixed(1)+'" r="3.5" fill="var(--map)"/>');car(v,g);end(v);
+ $('mb').style.width=ok+'%';$('ms').innerHTML='吻合 '+ok+'%。'+(ok>92?'對上了！<span class="m">map → odom = ('+f(c[0])+', '+f(c[1])+', '+f(c[2]/D,0)+'°)</span>':ok>45?'很接近了，再微調一下。':'還對不上。提示：先把旋轉拉到 45° 附近。')};
+let k5=1;
+const l5=()=>{const C=lerp([0,0,0],CORR,k5),b=mul(C,ODOM),v=V('f5',...R);house(v);v.o.push('<g opacity=".35">');car(v,TRUE);v.o.push('</g>');axes(v,[0,0,0],'map','var(--map)',-22,20);
+ if(k5>.02){axes(v,C,'odom','var(--odom)',-30,14);arrow(v,[0,0],C,'var(--map)',5)}else text(v,v.X(0)-26,v.Y(0)-14,'odom','var(--odom)');
+ arrow(v,C,b,'var(--odom)',5);k5>.98?car(v,b):car(v,b,1);if(k5>.98){arrow(v,[0,0],b,'var(--ink)',2.5);text(v,v.X(1.0),v.Y(.62),'map → base_link')}text(v,v.X(b[0]),v.Y(b[1]+.34),k5>.98?'落在真正的位置':k5<.02?'位置是錯的':'');end(v)};
+const l6=()=>{const el=$('f6'),W=el.clientWidth||600,H=Math.max(280,W*.5),v={el,o:[],W,H},x=t=>46+t/30*(W-62),y=e=>H-40-e/1.2*(H-70);el.setAttribute('viewBox','0 0 '+W+' '+H);el.style.height=H+'px';
+ v.X=q=>q;v.Y=q=>q;const e=t=>.004*t+(t>12?Math.min(t-12,5)*.2:0),T=.5/.22;v.o.push('<rect x="'+x(12)+'" y="26" width="'+(x(17)-x(12))+'" height="'+(H-66)+'" fill="var(--line)" opacity=".7"/>');
+ for(const g of[0,.5,1]){line(v,[46,y(g)],[W-16,y(g)],'var(--line)',1);text(v,40,y(g)+5,g+' m','var(--dim)','end',13)}
+ const A=[],B=[];for(let i=0;i<=600;i++){const t=i/20;A.push([x(t),y(e(t))])}
+ for(let n=0;n*T<30;n++)for(let i=0;i<=20;i++){const t=Math.min(30,(n+i/20)*T);B.push([x(t),y(e(t)-e(n*T))])}
+ path(v,A,'var(--odom)');path(v,B,'var(--map)');text(v,x(30),y(1.1)-9,'只用 odom','var(--odom)','end');text(v,x(17)+8,y(.36),'odom × SLAM 修正','var(--map)','start');text(v,x(14.5),20,'打滑','var(--dim)');text(v,x(15),H-12,'時間（30 秒）','var(--dim)');text(v,8,20,'位置誤差','var(--dim)','start');end(v)};
+
+// ---- part two ----
+const tree=()=>{const el=$('f0'),W=el.clientWidth||500,H=430,v={el,o:[],W,H,X:q=>q,Y:q=>q};el.setAttribute('viewBox','0 0 '+W+' '+H);el.style.height=H+'px';el.style.setProperty('--halo','#fff');
+ const box=(x,y,t,c)=>{const w=Math.min(124,W*.36);v.o.push('<rect x="'+(x-w/2)+'" y="'+(y-21)+'" width="'+w+'" height="42" rx="5" fill="'+c+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">'+t+'</text>')},m=W*.3,n=(x,y,a,b,c)=>{text(v,x,y,a,c,'start');text(v,x,y+20,b,'#4a4f5a','start',13)};
+ arrow(v,[m,61],[m,139],'#0d55d4',4);arrow(v,[m,181],[m,259],'#cf3812',4);arrow(v,[m,301],[W*.22,369],'#15171c',3);arrow(v,[m,301],[W*.72,369],'#15171c',3);
+ n(m+18,92,'slam_toolbox','每秒發布 50 次','#0d55d4');n(m+18,212,'Gazebo DiffDrive','每秒發布 10 次','#cf3812');n(W*.6,318,'固定不變','裝在車上的位置','#15171c');
+ box(m,40,'map','#0d55d4');box(m,160,'odom','#cf3812');box(m,280,'base_link','#15171c');box(W*.22,390,'lidar_link','#555b66');box(W*.72,390,'camera_link','#555b66');end(v)};
+const l7=()=>{const n=val('sn'),d=1.4,th=150*D,v=V('f7',-.4,1.75,-.3,1.25),go=(k,ex)=>{let p=[0,0,0];const a=[p];for(let i=0;i<k;i++){p=ex?mul(mul(p,[0,0,th/k/2]),mul([d/k,0,0],[0,0,th/k/2])):mul(p,[d/k,0,th/k]);a.push(p)}return a},A=go(300,1),B=go(n,0),a=A[300],b=B[n],e=Math.hypot(a[0]-b[0],a[1]-b[1]);
+ $('sno').value=n+' 步';grid(v,.25);v.o.push('<g opacity=".35">');path(v,A,'var(--ink)','style="stroke-width:10px" stroke-linejoin="round"');v.o.push('</g>');path(v,B,'var(--odom)');for(const p of B)v.o.push('<circle cx="'+v.X(p[0])+'" cy="'+v.Y(p[1])+'" r="4" fill="var(--odom)"/>');
+ car(v,a,0,.6);car(v,b,1,.6);text(v,v.X(0)-8,v.Y(0)+24,'起點');end(v);$('ss').textContent='切成 '+n+' 步，終點差 '+f(e*100,e<.1?1:0)+' cm。'+(n<4?'切太粗，差很多。':n<20?'越切越細，越來越接近弧線。':'已經很接近了。')};
+const l8=()=>{const t=val('dl'),a=45*t*D,v=V('f8',-.8,3.4,-.95,2.95),c=[2.5,0],w=[2.5*Math.cos(a),2.5*Math.sin(a)],e=5*Math.sin(a/2);$('dlo').value=f(t)+' 秒';
+ const chair=(p,col,ex='')=>{v.o.push('<rect x="'+(v.X(p[0])-14)+'" y="'+(v.Y(p[1])-14)+'" width="28" height="28" rx="5" fill="'+col+'" '+ex+'/>')};
+ const arc=[];for(let i=0;i<=30;i++)arc.push([2.5*Math.cos(a*i/30),2.5*Math.sin(a*i/30)]);path(v,arc,'var(--line)','stroke-dasharray="3 6"');
+ line(v,[0,0],c,'var(--map)',3);if(e>.05)line(v,[0,0],w,'var(--odom)',3,'stroke-dasharray="7 6"');chair(c,'var(--map)');if(e>.05)chair(w,'none','stroke="var(--odom)" stroke-width="3" stroke-dasharray="5 4"');car(v,[0,0,a],0,1.5);
+ text(v,v.X(2.5),v.Y(0)+36,'椅子真正的位置','var(--map)');if(e>.35)text(v,Math.min(v.X(w[0]),v.W-70),v.Y(w[1])-22,'用最新 TF 算出來的','var(--odom)');text(v,v.X(0),v.Y(0)+54,'車子現在的方向');end(v);
+ $('ds').textContent=e<.05?'立刻算完，兩種方法一樣。':'車子已經又轉了 '+f(45*t,0)+'°。用最新 TF，椅子的位置會偏掉 '+f(e)+' m；用拍照時間就沒事。'};
+const GW=17,GH=10,me=[1,5],man=[8,5],wallX=15;
+const ray=(x0,y0,x1,y1)=>{const dx=x1-x0,dy=Math.abs(y1-y0),o=[];let er=0,y=y0;for(let x=x0;x<=x1;x++){o.push([x,y]);er+=dy;if(2*er>=dx){y+=y0<y1?1:-1;er-=dx}}return o};
+const l9=()=>{const n=val('gn'),P=new Map,k=(x,y)=>x+','+y,add=(x,y,h)=>{const q=P.get(k(x,y))||[0,0];q[0]++;q[1]+=h;P.set(k(x,y),q)};
+ for(let s=1;s<=n;s++)for(let r=1;r<GH-1;r++){const L=ray(me[0],me[1],wallX,r),here=s===4||s===5;let z=L.length-1;if(here){const i=L.findIndex(c=>c[0]===man[0]&&c[1]===man[1]);if(i>0)z=i}for(let i=0;i<=z;i++)add(...L[i],0);add(...L[z],1)}
+ const v=V('f9',0,GW,0,GH),st=q=>!q||q[0]<=2?0:q[1]/q[0]>.1?2:1;v.o.push('<defs><pattern id="hh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--floor)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--dim)" stroke-width="1.5" opacity=".5"/></pattern></defs>');
+ for(let x=0;x<GW;x++)for(let y=0;y<GH;y++){const q=st(P.get(k(x,y)));v.o.push('<rect x="'+v.X(x)+'" y="'+v.Y(y+1)+'" width="'+v.s+'" height="'+v.s+'" fill="'+['url(#hh)','var(--bg)','var(--ink)'][q]+'" stroke="var(--line)"/>')}
+ const live=n===4||n===5;for(let r=1;r<GH-1;r++){const L=ray(me[0],me[1],wallX,r),i=live?L.findIndex(c=>c[0]===man[0]&&c[1]===man[1]):-1,q=i>0?L[i]:L[L.length-1];line(v,[me[0]+.5,me[1]+.5],[q[0]+.5,q[1]+.5],'var(--map)',1.5,'opacity=".55"')}
+ v.o.push('<circle cx="'+v.X(1.5)+'" cy="'+v.Y(5.5)+'" r="'+v.s*.42+'" fill="var(--car)"/>');text(v,v.X(1.5),v.Y(4.2)+4,'光達');v.o.push('<rect x="'+v.X(man[0])+'" y="'+v.Y(man[1]+1)+'" width="'+v.s+'" height="'+v.s+'" fill="none" stroke="var(--odom)" stroke-width="3"/>');text(v,v.X(man[0]+.5),v.Y(man[1]+1)-8,live?'有人走過':'這一格','var(--odom)');end(v);
+ $('gno').value=n+' 次';const q=P.get(k(...man)),s=st(q),r=q[1]/q[0];$('gs').innerHTML='<span class="o">這一格</span>：打中 '+q[1]+'、穿過 '+q[0]+'，比例 '+f(r)+'。'+(s===0?'穿過還不到 3 次，先算未知。':s===1?(n<4?'判定是空的。':'降到 0.1 以下，人影消失了。'):'超過 0.1，人被當成障礙物。')};
+// correlative scan matching, same search window as slam_home.yaml
+const T10=[2.05,-.55,16*D],G10=[T10[0]-.12,T10[1]+.08,10*D],rays10=[];
+for(let i=0;i<90;i++){const a=i*4*D,x=Math.cos(T10[2]+a),y=Math.sin(T10[2]+a);let b=8;for(const[p,q]of walls){const ex=q[0]-p[0],ey=q[1]-p[1],d=x*ey-y*ex;if(Math.abs(d)<1e-9)continue;const wx=p[0]-T10[0],wy=p[1]-T10[1],r=(wx*ey-wy*ex)/d,u=(wx*y-wy*x)/d;if(r>0&&u>=0&&u<=1&&r<b)b=r}rays10.push([b*Math.cos(a),b*Math.sin(a),0])}
+const memo={},scoreAt=deg=>{if(memo[deg])return memo[deg];const a=deg*D,P=rays10.map(r=>mul([G10[0],G10[1],G10[2]+a],r)),S=[];let best=[-1];for(let j=0;j<26;j++)for(let i=0;i<26;i++){const dx=-.25+i*.02,dy=-.25+j*.02;let s=0;for(const p of P){const d=dist([p[0]+dx,p[1]+dy]);if(d<.2)s+=Math.exp(-.5*(d/.1)**2)}s=s/P.length*Math.max(.5,1-.2*(dx*dx+dy*dy)/.5)*Math.max(.9,1-.2*a*a);S.push(s);if(s>best[0])best=[s,dx,dy,i,j]}return memo[deg]={S,best}};
+let tried=new Set;
+const l10=()=>{const g=val('sa'),{S,best}=scoreAt(g);tried.add(g);$('sao').value=(g>0?'+':'')+f(g,0)+'°';const p=[G10[0]+best[1],G10[1]+best[2],G10[2]+g*D],v=V('f10',...R);house(v,false);for(const r of rays10){const q=mul(p,r);v.o.push('<circle cx="'+v.X(q[0])+'" cy="'+v.Y(q[1])+'" r="4" fill="var(--map)"/>')}car(v,G10,1);car(v,p);end(v);
+ const h=V('f10b',0,26,0,26);for(let j=0;j<26;j++)for(let i=0;i<26;i++)h.o.push('<rect x="'+Math.round(h.X(i))+'" y="'+Math.round(h.Y(j+1))+'" width="'+(Math.round(h.X(i+1))-Math.round(h.X(i)))+'" height="'+(Math.round(h.Y(j))-Math.round(h.Y(j+1)))+'" shape-rendering="crispEdges" fill="var(--map)" opacity="'+Math.min(1,S[j*26+i]**1.6).toFixed(3)+'"/>');h.o.push('<circle cx="'+h.X(best[3]+.5)+'" cy="'+h.Y(best[4]+.5)+'" r="9" fill="none" stroke="var(--ink)" stroke-width="3"/>');end(h);
+ const b=V('f10c',-22,22,-4,40);let top=[-1];for(let a=-20;a<=20;a+=2){if(!tried.has(a)){line(b,[a,0],[a,1],'var(--line)',b.s*1.4);continue}const s=scoreAt(a).best[0];if(s>top[0])top=[s,a];line(b,[a,0],[a,s*36],a===g?'var(--ink)':'var(--map)',b.s*1.4)}text(b,b.X(-20),b.H-4,'−20°','var(--dim)','start',13);text(b,b.X(20),b.H-4,'+20°','var(--dim)','end',13);end(b);
+ $('sas').textContent='這個角度最高 '+f(best[0])+' 分。'+(tried.size>20?'全部試完，贏家是 '+(top[1]>0?'+':'')+f(top[1],0)+'°，'+f(top[0])+' 分。':'已試 '+tried.size+' / 21 個角度。')};
+let k11=1;
+const l11=()=>{const v=V('f11',...R);house(v);axes(v,[0,0,0],'map','var(--map)',-22,20);car(v,TRUE);if(k11<3)arrow(v,[0,0],TRUE,'var(--ink)',3);if(k11>1){axes(v,CORR,'odom','var(--odom)',-30,14);arrow(v,TRUE,CORR,'var(--odom)',k11===2?5:3)}if(k11>2)arrow(v,[0,0],CORR,'var(--map)',6);text(v,v.X(TRUE[0]),v.Y(TRUE[1]+.34),'('+f(TRUE[0])+', '+f(TRUE[1])+', 48°)');end(v);
+ $('ks').innerHTML=['','掃描比對說：車子在地圖的 ('+f(TRUE[0])+', '+f(TRUE[1])+')，朝 48°。','里程計說車子往前走了 '+f(ODOM[0])+' m。那就從車子往<span class="o">後退</span> '+f(ODOM[0])+' m。','退到的地方就是 odom 原點：<span class="m">map → odom = ('+f(CORR[0])+', '+f(CORR[1])+', 48°)</span>'][k11]};
+// pose graph: drifted loop against the corrected one
+const ring=[],cor=[[-.1,-1.4],[4.2,-1.4],[4.2,.55],[-.1,.55],[-.1,-1.4]];
+for(let i=0;i<4;i++){const a=cor[i],b=cor[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.round(l/.5);for(let j=0;j<n;j++)ring.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n,i*90*D])}ring.push([-.1,-1.4,270*D]);
+const drift=[ring[0]];for(let i=1;i<ring.length;i++){const s=mul(inv(ring[i-1]),ring[i]);drift.push(mul(drift[i-1],[s[0]*1.01,s[1]*1.01,s[2]+.9*D]))}
+const hits=ring.map(p=>{const o=[];for(let i=0;i<30;i++){const a=i*12*D,x=Math.cos(p[2]+a),y=Math.sin(p[2]+a);let b=8;for(const[s,q]of walls){const ex=q[0]-s[0],ey=q[1]-s[1],d=x*ey-y*ex;if(Math.abs(d)<1e-9)continue;const wx=s[0]-p[0],wy=s[1]-p[1],r=(wx*ey-wy*ex)/d,u=(wx*y-wy*x)/d;if(r>0&&u>=0&&u<=1&&r<b)b=r}o.push([b*Math.cos(a),b*Math.sin(a),0])}return o});
+let k12=0;
+const l12=()=>{const P=drift.map((p,i)=>lerp(p,ring[i],k12)),v=V('f12',-1.5,5.5,-2.8,2.7),a=P[0],b=P[P.length-1],g=Math.hypot(a[0]-b[0],a[1]-b[1]);P.forEach((p,i)=>hits[i].forEach(h=>{const q=mul(p,h);v.o.push('<circle cx="'+v.X(q[0]).toFixed(1)+'" cy="'+v.Y(q[1]).toFixed(1)+'" r="2" fill="var(--map)" opacity=".6"/>')}));
+ path(v,P,'var(--ink)');for(const p of P)v.o.push('<circle cx="'+v.X(p[0])+'" cy="'+v.Y(p[1])+'" r="5" fill="var(--car)" stroke="var(--ink)" stroke-width="1.5"/>');if(g>.05){line(v,a,b,'var(--odom)',4,'stroke-dasharray="6 5"')}text(v,v.X(a[0])+(g>.05?12:0),v.Y(a[1])+26,g>.05?'頭尾差 '+f(g)+' m':'頭尾接上了',g>.05?'var(--odom)':'var(--ink)',g>.05?'start':'middle');end(v);
+ $('cs').textContent=k12<.5?'繞了一圈回到起點，但程式以為差了 '+f(Math.hypot(drift[0][0]-drift[drift.length-1][0],drift[0][1]-drift[drift.length-1][1]))+' m。藍色的牆也疊成兩層。':'誤差分攤到每一個點，不是只修最後一個。牆變回一層。'};
+
+const draw=()=>{for(const g of[hero,l1,l2,l3,l4,l5,l6,tree,l7,l8,l9,l10,l11,l12])g()};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let job=0;
+const run=(ms,fn)=>{cancelAnimationFrame(job);if(still)return fn(1);const s=performance.now(),go=n=>{const k=Math.min(1,Math.max(0,(n-s)/ms));fn(k);if(k<1)job=requestAnimationFrame(go)};job=requestAnimationFrame(go)};
+const on=(ids,fn)=>ids.forEach(i=>$(i).addEventListener('input',()=>{cancelAnimationFrame(job);fn()}));
+on(['ax','ay','at'],l1);on(['wl','wr'],l2);on(['tt'],l3);on(['mr','mx','my'],l4);on(['sn'],l7);on(['dl'],l8);on(['gn'],l9);on(['sa'],l10);
+$('sweep').onclick=()=>run(3500,k=>{const n=Math.round(k*20);for(let i=0;i<=n;i++)tried.add(-20+2*i);$('sa').value=k<1?-20+2*n:6;l10()});
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{k11=+b.dataset.k;document.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));l11()});
+const loop=n=>{const a=k12;$('c0').setAttribute('aria-pressed',n===0);$('c1').setAttribute('aria-pressed',n===1);run(1600,k=>{k12=a+(n-a)*k*k*(3-2*k);l12()})};
+$('c0').onclick=()=>loop(0);$('c1').onclick=()=>loop(1);
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{[$('wl').value,$('wr').value]=b.dataset.w.split(',');l2()});
+$('play').onclick=()=>run(6000,k=>{$('tt').value=k;l3()});
+const goal=[48,TRUE[0]-ODOM[0],TRUE[1]],ids=['mr','mx','my'];
+const set=a=>{ids.forEach((i,n)=>$(i).value=a[n]);l4()};
+$('auto').onclick=()=>{const a=ids.map(val);run(1800,k=>set(lerp(a,goal,k*k*(3-2*k))))};
+$('reset').onclick=()=>{cancelAnimationFrame(job);set([0,0,0])};
+const tog=n=>{const a=k5;$('b0').setAttribute('aria-pressed',n===0);$('b1').setAttribute('aria-pressed',n===1);run(1400,k=>{k5=a+(n-a)*k*k*(3-2*k);l5()})};
+$('b0').onclick=()=>tog(0);$('b1').onclick=()=>tog(1);
+const r1=mul([0,0,CORR[2]],ODOM);
+$('mc').innerHTML='<li>原料<b><span class="m">map → odom：('+f(CORR[0])+', '+f(CORR[1])+', 48°)</span><br><span class="o">odom → base_link：('+f(ODOM[0])+', 0.00, 0°)</span></b></li><li>第一步，把紅箭頭轉 48°<b>('+f(ODOM[0])+', 0.00) 變成 ('+f(r1[0])+', '+f(r1[1])+')</b></li><li>第二步，加上藍箭頭<b>('+f(r1[0])+' + '+f(CORR[0])+', '+f(r1[1])+' − '+f(-CORR[1])+') = ('+f(TRUE[0])+', '+f(TRUE[1])+')</b></li><li>第三步，角度相加<b>48° + 0° = 48°</b></li>';
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);b.textContent='已複製'}catch{b.textContent='請手動選取複製'}});
+let lw=0;const ro=new ResizeObserver(()=>{const w=document.body.clientWidth;if(w!==lw){lw=w;draw()}});ro.observe(document.body);draw();
+}</script></body></html>

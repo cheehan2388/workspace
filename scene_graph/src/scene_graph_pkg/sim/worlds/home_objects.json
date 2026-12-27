@@ -1,0 +1,68 @@
+[
+  {
+    "name": "tv",
+    "label": "tv",
+    "x": -5.6,
+    "y": 2.5
+  },
+  {
+    "name": "coffee_table",
+    "label": "dining table",
+    "x": -3.9,
+    "y": 2.5
+  },
+  {
+    "name": "sofa",
+    "label": "couch",
+    "x": -2.2,
+    "y": 2.5
+  },
+  {
+    "name": "dining_table",
+    "label": "dining table",
+    "x": -3.0,
+    "y": -2.5
+  },
+  {
+    "name": "fridge",
+    "label": "refrigerator",
+    "x": -5.5,
+    "y": -4.0
+  },
+  {
+    "name": "bed",
+    "label": "bed",
+    "x": 4.7,
+    "y": 3.1
+  },
+  {
+    "name": "toilet",
+    "label": "toilet",
+    "x": 5.4,
+    "y": -3.9
+  },
+  {
+    "name": "vase_tv_left",
+    "label": "vase",
+    "x": -5.55,
+    "y": 1.35
+  },
+  {
+    "name": "vase_tv_right",
+    "label": "vase",
+    "x": -5.55,
+    "y": 3.65
+  },
+  {
+    "name": "vase_bed",
+    "label": "vase",
+    "x": 3.1,
+    "y": 3.2
+  },
+  {
+    "name": "vase_table",
+    "label": "vase",
+    "x": -3.9,
+    "y": 2.5
+  }
+]

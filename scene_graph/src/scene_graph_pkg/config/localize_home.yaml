@@ -1,0 +1,30 @@
+# "demo" mode: no SLAM, use the saved map and only localise (AMCL)
+map_server:
+  ros__parameters:
+    use_sim_time: true
+    topic_name: map
+    frame_id: map
+amcl:
+  ros__parameters:
+    use_sim_time: true
+    base_frame_id: base_link
+    odom_frame_id: odom
+    global_frame_id: map
+    scan_topic: scan
+    robot_model_type: nav2_amcl::DifferentialMotionModel
+    laser_model_type: likelihood_field
+    laser_max_range: 8.0
+    max_beams: 60
+    min_particles: 500
+    max_particles: 2000
+    update_min_d: 0.1
+    update_min_a: 0.1
+    transform_tolerance: 0.5
+    tf_broadcast: true
+    set_initial_pose: true         # the robot always spawns at the map origin
+    initial_pose: {x: 0.0, y: 0.0, z: 0.0, yaw: 0.0}
+lifecycle_manager:
+  ros__parameters:
+    use_sim_time: true
+    autostart: true
+    node_names: [map_server, amcl]

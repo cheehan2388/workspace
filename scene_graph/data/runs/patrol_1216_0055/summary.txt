@@ -1,0 +1,4 @@
+===== after lap 1 =====
+found 10/10, 6 extra, mean error 0.23 m   (78 candidates, 16 confirmed)
+===== after lap 2 =====
+found 10/10, 5 extra, mean error 0.18 m   (78 candidates, 15 confirmed)

@@ -1,0 +1,113 @@
+{
+  "frame_id": "map",
+  "map_yaml": "/home/cheehan0114/workspace/scene_graph/maps/home_map.yaml",
+  "updated": "2026-12-15 21:29:54",
+  "params": {
+    "merge_radius": 0.6,
+    "min_hits": 3,
+    "min_views": 3,
+    "min_view_angle_deg": 30.0,
+    "near_threshold": 2.0,
+    "merge_radius_by_label": {
+      "bed": 1.4,
+      "couch": 1.1,
+      "dining table": 0.9,
+      "refrigerator": 0.8,
+      "tv": 0.8,
+      "toilet": 0.6,
+      "chair": 0.55
+    }
+  },
+  "objects": [
+    {
+      "id": 0,
+      "label": "chair",
+      "position": [
+        -3.058,
+        -1.893,
+        0.0
+      ],
+      "confidence": 0.939,
+      "hits": 63,
+      "views": 3,
+      "view_bearings_deg": [
+        -38,
+        32,
+        143
+      ]
+    },
+    {
+      "id": 3,
+      "label": "chair",
+      "position": [
+        -2.93,
+        -3.577,
+        0.0
+      ],
+      "confidence": 0.799,
+      "hits": 16,
+      "views": 3,
+      "view_bearings_deg": [
+        9,
+        71,
+        114
+      ]
+    },
+    {
+      "id": 19,
+      "label": "chair",
+      "position": [
+        -3.733,
+        -3.078,
+        0.0
+      ],
+      "confidence": 0.875,
+      "hits": 4,
+      "views": 3,
+      "view_bearings_deg": [
+        -2,
+        55,
+        118
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "subject": 0,
+      "relation": "near",
+      "object": 3,
+      "distance": 1.689
+    },
+    {
+      "subject": 0,
+      "relation": "near",
+      "object": 19,
+      "distance": 1.363
+    },
+    {
+      "subject": 3,
+      "relation": "near",
+      "object": 19,
+      "distance": 0.945
+    },
+    {
+      "subject": 0,
+      "relation": "closest_to",
+      "object": 19,
+      "distance": 1.363
+    },
+    {
+      "subject": 3,
+      "relation": "closest_to",
+      "object": 19,
+      "distance": 0.945
+    },
+    {
+      "subject": 19,
+      "relation": "closest_to",
+      "object": 3,
+      "distance": 0.945
+    }
+  ],
+  "candidates": 87
+}

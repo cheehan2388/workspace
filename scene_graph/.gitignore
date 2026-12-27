@@ -1,0 +1,26 @@
+# secrets and build output
+.env
+build/
+install/
+log/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# slides, PDFs of slides and videos stay on this computer
+*.pptx
+*.ppt
+*.pdf
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+docs/scene_graph_技術實現.html
+~$*
+*:Zone.Identifier
+
+# generated: YOLO dataset and training runs (tools/make_dataset.sh, tools/train_yolo.py), caches
+/datasets/
+/runs/
+/claude_deck_render/

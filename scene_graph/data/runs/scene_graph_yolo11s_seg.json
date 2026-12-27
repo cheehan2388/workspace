@@ -1,0 +1,806 @@
+{
+  "frame_id": "map",
+  "map_yaml": "/home/cheehan0114/workspace/scene_graph/maps/home_map.yaml",
+  "updated": "2026-12-15 20:44:54",
+  "objects": [
+    {
+      "id": 0,
+      "label": "airplane",
+      "position": [
+        4.119,
+        2.166,
+        0.0
+      ],
+      "confidence": 0.622,
+      "hits": 23
+    },
+    {
+      "id": 3,
+      "label": "chair",
+      "position": [
+        0.785,
+        -1.797,
+        0.0
+      ],
+      "confidence": 0.918,
+      "hits": 3
+    },
+    {
+      "id": 4,
+      "label": "chair",
+      "position": [
+        -0.171,
+        -0.923,
+        0.0
+      ],
+      "confidence": 0.909,
+      "hits": 3
+    },
+    {
+      "id": 5,
+      "label": "couch",
+      "position": [
+        -2.129,
+        1.947,
+        0.0
+      ],
+      "confidence": 0.797,
+      "hits": 15
+    },
+    {
+      "id": 6,
+      "label": "tv",
+      "position": [
+        -3.481,
+        2.135,
+        0.0
+      ],
+      "confidence": 0.536,
+      "hits": 3
+    },
+    {
+      "id": 10,
+      "label": "refrigerator",
+      "position": [
+        -5.208,
+        1.787,
+        0.0
+      ],
+      "confidence": 0.68,
+      "hits": 4
+    },
+    {
+      "id": 23,
+      "label": "chair",
+      "position": [
+        -2.929,
+        -1.937,
+        0.0
+      ],
+      "confidence": 0.912,
+      "hits": 14
+    },
+    {
+      "id": 25,
+      "label": "refrigerator",
+      "position": [
+        -5.419,
+        -3.525,
+        0.0
+      ],
+      "confidence": 0.882,
+      "hits": 4
+    },
+    {
+      "id": 27,
+      "label": "dining table",
+      "position": [
+        -3.545,
+        -1.613,
+        0.0
+      ],
+      "confidence": 0.779,
+      "hits": 6
+    },
+    {
+      "id": 28,
+      "label": "dining table",
+      "position": [
+        -2.989,
+        -2.212,
+        0.0
+      ],
+      "confidence": 0.564,
+      "hits": 4
+    },
+    {
+      "id": 29,
+      "label": "refrigerator",
+      "position": [
+        -5.424,
+        -2.594,
+        0.0
+      ],
+      "confidence": 0.839,
+      "hits": 3
+    },
+    {
+      "id": 35,
+      "label": "chair",
+      "position": [
+        -5.94,
+        -4.858,
+        0.0
+      ],
+      "confidence": 0.512,
+      "hits": 4
+    },
+    {
+      "id": 43,
+      "label": "airplane",
+      "position": [
+        3.203,
+        0.531,
+        0.0
+      ],
+      "confidence": 0.857,
+      "hits": 5
+    },
+    {
+      "id": 49,
+      "label": "chair",
+      "position": [
+        1.012,
+        -2.77,
+        0.0
+      ],
+      "confidence": 0.933,
+      "hits": 4
+    },
+    {
+      "id": 54,
+      "label": "chair",
+      "position": [
+        -4.341,
+        1.115,
+        0.0
+      ],
+      "confidence": 0.777,
+      "hits": 3
+    },
+    {
+      "id": 58,
+      "label": "chair",
+      "position": [
+        -3.157,
+        -1.201,
+        0.0
+      ],
+      "confidence": 0.695,
+      "hits": 4
+    },
+    {
+      "id": 60,
+      "label": "chair",
+      "position": [
+        0.846,
+        -2.393,
+        0.0
+      ],
+      "confidence": 0.942,
+      "hits": 6
+    },
+    {
+      "id": 61,
+      "label": "chair",
+      "position": [
+        2.471,
+        -1.203,
+        0.0
+      ],
+      "confidence": 0.807,
+      "hits": 3
+    },
+    {
+      "id": 65,
+      "label": "chair",
+      "position": [
+        1.218,
+        3.727,
+        0.0
+      ],
+      "confidence": 0.905,
+      "hits": 25
+    },
+    {
+      "id": 66,
+      "label": "chair",
+      "position": [
+        -2.157,
+        2.112,
+        0.0
+      ],
+      "confidence": 0.458,
+      "hits": 3
+    },
+    {
+      "id": 67,
+      "label": "chair",
+      "position": [
+        1.745,
+        4.1,
+        0.0
+      ],
+      "confidence": 0.832,
+      "hits": 3
+    },
+    {
+      "id": 71,
+      "label": "couch",
+      "position": [
+        4.405,
+        2.022,
+        0.0
+      ],
+      "confidence": 0.694,
+      "hits": 5
+    },
+    {
+      "id": 74,
+      "label": "bed",
+      "position": [
+        4.033,
+        3.16,
+        0.0
+      ],
+      "confidence": 0.571,
+      "hits": 3
+    },
+    {
+      "id": 91,
+      "label": "chair",
+      "position": [
+        7.031,
+        4.106,
+        0.0
+      ],
+      "confidence": 0.919,
+      "hits": 3
+    },
+    {
+      "id": 92,
+      "label": "chair",
+      "position": [
+        0.72,
+        -3.85,
+        0.0
+      ],
+      "confidence": 0.921,
+      "hits": 3
+    },
+    {
+      "id": 94,
+      "label": "chair",
+      "position": [
+        3.354,
+        -1.24,
+        0.0
+      ],
+      "confidence": 0.866,
+      "hits": 3
+    },
+    {
+      "id": 95,
+      "label": "chair",
+      "position": [
+        1.035,
+        -3.203,
+        0.0
+      ],
+      "confidence": 0.94,
+      "hits": 4
+    },
+    {
+      "id": 98,
+      "label": "chair",
+      "position": [
+        8.195,
+        -1.551,
+        0.0
+      ],
+      "confidence": 0.875,
+      "hits": 3
+    },
+    {
+      "id": 104,
+      "label": "toilet",
+      "position": [
+        5.441,
+        -3.629,
+        0.0
+      ],
+      "confidence": 0.853,
+      "hits": 23
+    },
+    {
+      "id": 109,
+      "label": "chair",
+      "position": [
+        -1.658,
+        -1.85,
+        0.0
+      ],
+      "confidence": 0.794,
+      "hits": 8
+    },
+    {
+      "id": 110,
+      "label": "chair",
+      "position": [
+        -2.35,
+        -1.966,
+        0.0
+      ],
+      "confidence": 0.794,
+      "hits": 6
+    }
+  ],
+  "relations": [
+    {
+      "subject": 0,
+      "relation": "near",
+      "object": 43,
+      "distance": 1.875
+    },
+    {
+      "subject": 0,
+      "relation": "near",
+      "object": 71,
+      "distance": 0.319
+    },
+    {
+      "subject": 0,
+      "relation": "near",
+      "object": 74,
+      "distance": 0.998
+    },
+    {
+      "subject": 3,
+      "relation": "near",
+      "object": 4,
+      "distance": 1.295
+    },
+    {
+      "subject": 3,
+      "relation": "near",
+      "object": 49,
+      "distance": 0.999
+    },
+    {
+      "subject": 3,
+      "relation": "near",
+      "object": 60,
+      "distance": 0.599
+    },
+    {
+      "subject": 3,
+      "relation": "near",
+      "object": 61,
+      "distance": 1.788
+    },
+    {
+      "subject": 3,
+      "relation": "near",
+      "object": 95,
+      "distance": 1.427
+    },
+    {
+      "subject": 4,
+      "relation": "near",
+      "object": 60,
+      "distance": 1.788
+    },
+    {
+      "subject": 4,
+      "relation": "near",
+      "object": 109,
+      "distance": 1.752
+    },
+    {
+      "subject": 5,
+      "relation": "near",
+      "object": 6,
+      "distance": 1.366
+    },
+    {
+      "subject": 5,
+      "relation": "near",
+      "object": 66,
+      "distance": 0.167
+    },
+    {
+      "subject": 6,
+      "relation": "near",
+      "object": 10,
+      "distance": 1.762
+    },
+    {
+      "subject": 6,
+      "relation": "near",
+      "object": 54,
+      "distance": 1.334
+    },
+    {
+      "subject": 6,
+      "relation": "near",
+      "object": 66,
+      "distance": 1.324
+    },
+    {
+      "subject": 10,
+      "relation": "near",
+      "object": 54,
+      "distance": 1.098
+    },
+    {
+      "subject": 23,
+      "relation": "near",
+      "object": 27,
+      "distance": 0.696
+    },
+    {
+      "subject": 23,
+      "relation": "near",
+      "object": 28,
+      "distance": 0.281
+    },
+    {
+      "subject": 23,
+      "relation": "near",
+      "object": 58,
+      "distance": 0.771
+    },
+    {
+      "subject": 23,
+      "relation": "near",
+      "object": 109,
+      "distance": 1.274
+    },
+    {
+      "subject": 23,
+      "relation": "near",
+      "object": 110,
+      "distance": 0.58
+    },
+    {
+      "subject": 25,
+      "relation": "near",
+      "object": 29,
+      "distance": 0.931
+    },
+    {
+      "subject": 25,
+      "relation": "near",
+      "object": 35,
+      "distance": 1.432
+    },
+    {
+      "subject": 27,
+      "relation": "near",
+      "object": 28,
+      "distance": 0.817
+    },
+    {
+      "subject": 27,
+      "relation": "near",
+      "object": 58,
+      "distance": 0.566
+    },
+    {
+      "subject": 27,
+      "relation": "near",
+      "object": 109,
+      "distance": 1.902
+    },
+    {
+      "subject": 27,
+      "relation": "near",
+      "object": 110,
+      "distance": 1.246
+    },
+    {
+      "subject": 28,
+      "relation": "near",
+      "object": 58,
+      "distance": 1.025
+    },
+    {
+      "subject": 28,
+      "relation": "near",
+      "object": 109,
+      "distance": 1.38
+    },
+    {
+      "subject": 28,
+      "relation": "near",
+      "object": 110,
+      "distance": 0.685
+    },
+    {
+      "subject": 43,
+      "relation": "near",
+      "object": 61,
+      "distance": 1.882
+    },
+    {
+      "subject": 43,
+      "relation": "near",
+      "object": 71,
+      "distance": 1.915
+    },
+    {
+      "subject": 43,
+      "relation": "near",
+      "object": 94,
+      "distance": 1.777
+    },
+    {
+      "subject": 49,
+      "relation": "near",
+      "object": 60,
+      "distance": 0.412
+    },
+    {
+      "subject": 49,
+      "relation": "near",
+      "object": 92,
+      "distance": 1.118
+    },
+    {
+      "subject": 49,
+      "relation": "near",
+      "object": 95,
+      "distance": 0.433
+    },
+    {
+      "subject": 58,
+      "relation": "near",
+      "object": 109,
+      "distance": 1.634
+    },
+    {
+      "subject": 58,
+      "relation": "near",
+      "object": 110,
+      "distance": 1.112
+    },
+    {
+      "subject": 60,
+      "relation": "near",
+      "object": 92,
+      "distance": 1.462
+    },
+    {
+      "subject": 60,
+      "relation": "near",
+      "object": 95,
+      "distance": 0.831
+    },
+    {
+      "subject": 61,
+      "relation": "near",
+      "object": 94,
+      "distance": 0.884
+    },
+    {
+      "subject": 65,
+      "relation": "near",
+      "object": 67,
+      "distance": 0.646
+    },
+    {
+      "subject": 71,
+      "relation": "near",
+      "object": 74,
+      "distance": 1.197
+    },
+    {
+      "subject": 92,
+      "relation": "near",
+      "object": 95,
+      "distance": 0.72
+    },
+    {
+      "subject": 109,
+      "relation": "near",
+      "object": 110,
+      "distance": 0.702
+    },
+    {
+      "subject": 0,
+      "relation": "closest_to",
+      "object": 71,
+      "distance": 0.319
+    },
+    {
+      "subject": 3,
+      "relation": "closest_to",
+      "object": 60,
+      "distance": 0.599
+    },
+    {
+      "subject": 4,
+      "relation": "closest_to",
+      "object": 3,
+      "distance": 1.295
+    },
+    {
+      "subject": 5,
+      "relation": "closest_to",
+      "object": 66,
+      "distance": 0.167
+    },
+    {
+      "subject": 6,
+      "relation": "closest_to",
+      "object": 66,
+      "distance": 1.324
+    },
+    {
+      "subject": 10,
+      "relation": "closest_to",
+      "object": 54,
+      "distance": 1.098
+    },
+    {
+      "subject": 23,
+      "relation": "closest_to",
+      "object": 28,
+      "distance": 0.281
+    },
+    {
+      "subject": 25,
+      "relation": "closest_to",
+      "object": 29,
+      "distance": 0.931
+    },
+    {
+      "subject": 27,
+      "relation": "closest_to",
+      "object": 58,
+      "distance": 0.566
+    },
+    {
+      "subject": 28,
+      "relation": "closest_to",
+      "object": 23,
+      "distance": 0.281
+    },
+    {
+      "subject": 29,
+      "relation": "closest_to",
+      "object": 25,
+      "distance": 0.931
+    },
+    {
+      "subject": 35,
+      "relation": "closest_to",
+      "object": 25,
+      "distance": 1.432
+    },
+    {
+      "subject": 43,
+      "relation": "closest_to",
+      "object": 94,
+      "distance": 1.777
+    },
+    {
+      "subject": 49,
+      "relation": "closest_to",
+      "object": 60,
+      "distance": 0.412
+    },
+    {
+      "subject": 54,
+      "relation": "closest_to",
+      "object": 10,
+      "distance": 1.098
+    },
+    {
+      "subject": 58,
+      "relation": "closest_to",
+      "object": 27,
+      "distance": 0.566
+    },
+    {
+      "subject": 60,
+      "relation": "closest_to",
+      "object": 49,
+      "distance": 0.412
+    },
+    {
+      "subject": 61,
+      "relation": "closest_to",
+      "object": 94,
+      "distance": 0.884
+    },
+    {
+      "subject": 65,
+      "relation": "closest_to",
+      "object": 67,
+      "distance": 0.646
+    },
+    {
+      "subject": 66,
+      "relation": "closest_to",
+      "object": 5,
+      "distance": 0.167
+    },
+    {
+      "subject": 67,
+      "relation": "closest_to",
+      "object": 65,
+      "distance": 0.646
+    },
+    {
+      "subject": 71,
+      "relation": "closest_to",
+      "object": 0,
+      "distance": 0.319
+    },
+    {
+      "subject": 74,
+      "relation": "closest_to",
+      "object": 0,
+      "distance": 0.998
+    },
+    {
+      "subject": 91,
+      "relation": "closest_to",
+      "object": 74,
+      "distance": 3.144
+    },
+    {
+      "subject": 92,
+      "relation": "closest_to",
+      "object": 95,
+      "distance": 0.72
+    },
+    {
+      "subject": 94,
+      "relation": "closest_to",
+      "object": 61,
+      "distance": 0.884
+    },
+    {
+      "subject": 95,
+      "relation": "closest_to",
+      "object": 49,
+      "distance": 0.433
+    },
+    {
+      "subject": 98,
+      "relation": "closest_to",
+      "object": 104,
+      "distance": 3.45
+    },
+    {
+      "subject": 104,
+      "relation": "closest_to",
+      "object": 94,
+      "distance": 3.172
+    },
+    {
+      "subject": 109,
+      "relation": "closest_to",
+      "object": 110,
+      "distance": 0.702
+    },
+    {
+      "subject": 110,
+      "relation": "closest_to",
+      "object": 23,
+      "distance": 0.58
+    }
+  ]
+}

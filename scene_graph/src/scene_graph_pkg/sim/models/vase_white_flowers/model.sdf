@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="vase_white_flowers">
+    <static>true</static>
+    <link name="link">
+      <collision name="c"><pose>0 0 0.255 0 0 0</pose>
+        <geometry><cylinder><radius>0.15</radius><length>0.51</length></cylinder></geometry></collision>
+      <visual name="v"><geometry><mesh><uri>model://vase_white_flowers/meshes/vase.obj</uri></mesh></geometry></visual>
+    </link>
+  </model>
+</sdf>

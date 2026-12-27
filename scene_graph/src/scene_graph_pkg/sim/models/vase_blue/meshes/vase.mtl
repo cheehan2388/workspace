@@ -1,0 +1,64 @@
+newmtl body
+Ka 0.08 0.22 0.6
+Kd 0.08 0.22 0.6
+Ks 0.25 0.25 0.25
+Ns 60
+d 1
+illum 2
+
+newmtl band
+Ka 0.08 0.22 0.6
+Kd 0.08 0.22 0.6
+Ks 0.25 0.25 0.25
+Ns 60
+d 1
+illum 2
+
+newmtl inside
+Ka 0.036000000000000004 0.099 0.27
+Kd 0.036000000000000004 0.099 0.27
+Ks 0.25 0.25 0.25
+Ns 60
+d 1
+illum 2
+
+newmtl green
+Ka 0.16 0.42 0.14
+Kd 0.16 0.42 0.14
+Ks 0.25 0.25 0.25
+Ns 60
+d 1
+illum 2
+
+newmtl pink
+Ka 0.93 0.45 0.62
+Kd 0.93 0.45 0.62
+Ks 0.25 0.25 0.25
+Ns 60
+d 1
+illum 2
+
+newmtl red
+Ka 0.8 0.1 0.12
+Kd 0.8 0.1 0.12
+Ks 0.25 0.25 0.25
+Ns 60
+d 1
+illum 2
+
+newmtl yellow
+Ka 0.96 0.8 0.15
+Kd 0.96 0.8 0.15
+Ks 0.25 0.25 0.25
+Ns 60
+d 1
+illum 2
+
+newmtl gold
+Ka 0.75 0.5 0.08
+Kd 0.75 0.5 0.08
+Ks 0.25 0.25 0.25
+Ns 60
+d 1
+illum 2
+

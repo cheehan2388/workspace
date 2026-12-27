@@ -1,0 +1,408 @@
+{
+  "frame_id": "map",
+  "map_yaml": "/home/cheehan0114/workspace/scene_graph/maps/home_map.yaml",
+  "updated": "2026-12-27 17:31:10",
+  "params": {
+    "merge_radius": 0.6,
+    "min_hits": 30,
+    "min_views": 3,
+    "min_view_angle_deg": 30.0,
+    "near_threshold": 2.0,
+    "merge_radius_by_label": {
+      "bed": 1.4,
+      "couch": 1.1,
+      "dining table": 0.9,
+      "refrigerator": 0.8,
+      "tv": 0.8,
+      "toilet": 0.6,
+      "chair": 0.55
+    }
+  },
+  "objects": [
+    {
+      "id": 0,
+      "label": "bed",
+      "position": [
+        4.315,
+        2.595,
+        0.274
+      ],
+      "confidence": 0.979,
+      "hits": 813,
+      "views": 4,
+      "view_bearings_deg": [
+        -152,
+        -118,
+        -73,
+        161
+      ]
+    },
+    {
+      "id": 2,
+      "label": "vase",
+      "position": [
+        3.123,
+        3.237,
+        0.309
+      ],
+      "confidence": 0.961,
+      "hits": 454,
+      "views": 5,
+      "view_bearings_deg": [
+        -169,
+        -133,
+        -95,
+        -52,
+        143
+      ]
+    },
+    {
+      "id": 3,
+      "label": "couch",
+      "position": [
+        -2.466,
+        2.211,
+        0.442
+      ],
+      "confidence": 0.983,
+      "hits": 778,
+      "views": 5,
+      "view_bearings_deg": [
+        -155,
+        -124,
+        -48,
+        141,
+        173
+      ]
+    },
+    {
+      "id": 6,
+      "label": "dining table",
+      "position": [
+        -3.918,
+        2.511,
+        0.169
+      ],
+      "confidence": 0.984,
+      "hits": 562,
+      "views": 6,
+      "view_bearings_deg": [
+        -150,
+        -99,
+        -65,
+        -29,
+        124,
+        175
+      ]
+    },
+    {
+      "id": 9,
+      "label": "tv",
+      "position": [
+        -5.696,
+        2.439,
+        0.842
+      ],
+      "confidence": 0.984,
+      "hits": 774,
+      "views": 4,
+      "view_bearings_deg": [
+        -53,
+        -23,
+        16,
+        46
+      ]
+    },
+    {
+      "id": 10,
+      "label": "vase",
+      "position": [
+        -5.616,
+        1.351,
+        0.338
+      ],
+      "confidence": 0.964,
+      "hits": 694,
+      "views": 3,
+      "view_bearings_deg": [
+        -68,
+        -13,
+        50
+      ]
+    },
+    {
+      "id": 12,
+      "label": "vase",
+      "position": [
+        -5.655,
+        3.693,
+        0.434
+      ],
+      "confidence": 0.963,
+      "hits": 314,
+      "views": 3,
+      "view_bearings_deg": [
+        -70,
+        -33,
+        20
+      ]
+    },
+    {
+      "id": 16,
+      "label": "refrigerator",
+      "position": [
+        -5.419,
+        -3.908,
+        0.763
+      ],
+      "confidence": 0.981,
+      "hits": 545,
+      "views": 3,
+      "view_bearings_deg": [
+        -6,
+        52,
+        85
+      ]
+    },
+    {
+      "id": 18,
+      "label": "dining table",
+      "position": [
+        -3.067,
+        -2.494,
+        0.955
+      ],
+      "confidence": 0.968,
+      "hits": 632,
+      "views": 7,
+      "view_bearings_deg": [
+        -162,
+        -128,
+        -22,
+        31,
+        68,
+        121,
+        151
+      ]
+    },
+    {
+      "id": 62,
+      "label": "toilet",
+      "position": [
+        5.492,
+        -3.917,
+        0.35
+      ],
+      "confidence": 0.984,
+      "hits": 334,
+      "views": 3,
+      "view_bearings_deg": [
+        94,
+        124,
+        173
+      ]
+    },
+    {
+      "id": 120,
+      "label": "vase",
+      "position": [
+        -3.914,
+        2.523,
+        0.662
+      ],
+      "confidence": 0.962,
+      "hits": 305,
+      "views": 5,
+      "view_bearings_deg": [
+        -173,
+        -116,
+        -65,
+        -35,
+        124
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "subject": 0,
+      "relation": "near",
+      "object": 2,
+      "distance": 1.354
+    },
+    {
+      "subject": 0,
+      "relation": "right_of",
+      "object": 2,
+      "distance": 1.354
+    },
+    {
+      "subject": 2,
+      "relation": "left_of",
+      "object": 0,
+      "distance": 1.354
+    },
+    {
+      "subject": 3,
+      "relation": "near",
+      "object": 6,
+      "distance": 1.483
+    },
+    {
+      "subject": 6,
+      "relation": "in_front_of",
+      "object": 3,
+      "distance": 1.483
+    },
+    {
+      "subject": 3,
+      "relation": "near",
+      "object": 120,
+      "distance": 1.481
+    },
+    {
+      "subject": 120,
+      "relation": "in_front_of",
+      "object": 3,
+      "distance": 1.481
+    },
+    {
+      "subject": 6,
+      "relation": "near",
+      "object": 9,
+      "distance": 1.779
+    },
+    {
+      "subject": 6,
+      "relation": "in_front_of",
+      "object": 9,
+      "distance": 1.779
+    },
+    {
+      "subject": 6,
+      "relation": "near",
+      "object": 120,
+      "distance": 0.013
+    },
+    {
+      "subject": 120,
+      "relation": "on",
+      "object": 6,
+      "distance": 0.013
+    },
+    {
+      "subject": 9,
+      "relation": "near",
+      "object": 10,
+      "distance": 1.091
+    },
+    {
+      "subject": 9,
+      "relation": "right_of",
+      "object": 10,
+      "distance": 1.091
+    },
+    {
+      "subject": 10,
+      "relation": "left_of",
+      "object": 9,
+      "distance": 1.091
+    },
+    {
+      "subject": 9,
+      "relation": "near",
+      "object": 12,
+      "distance": 1.255
+    },
+    {
+      "subject": 9,
+      "relation": "left_of",
+      "object": 12,
+      "distance": 1.255
+    },
+    {
+      "subject": 12,
+      "relation": "right_of",
+      "object": 9,
+      "distance": 1.255
+    },
+    {
+      "subject": 9,
+      "relation": "near",
+      "object": 120,
+      "distance": 1.784
+    },
+    {
+      "subject": 120,
+      "relation": "in_front_of",
+      "object": 9,
+      "distance": 1.784
+    },
+    {
+      "subject": 0,
+      "relation": "closest_to",
+      "object": 2,
+      "distance": 1.354
+    },
+    {
+      "subject": 2,
+      "relation": "closest_to",
+      "object": 0,
+      "distance": 1.354
+    },
+    {
+      "subject": 3,
+      "relation": "closest_to",
+      "object": 120,
+      "distance": 1.481
+    },
+    {
+      "subject": 6,
+      "relation": "closest_to",
+      "object": 120,
+      "distance": 0.013
+    },
+    {
+      "subject": 9,
+      "relation": "closest_to",
+      "object": 10,
+      "distance": 1.091
+    },
+    {
+      "subject": 10,
+      "relation": "closest_to",
+      "object": 9,
+      "distance": 1.091
+    },
+    {
+      "subject": 12,
+      "relation": "closest_to",
+      "object": 9,
+      "distance": 1.255
+    },
+    {
+      "subject": 16,
+      "relation": "closest_to",
+      "object": 18,
+      "distance": 2.744
+    },
+    {
+      "subject": 18,
+      "relation": "closest_to",
+      "object": 16,
+      "distance": 2.744
+    },
+    {
+      "subject": 62,
+      "relation": "closest_to",
+      "object": 0,
+      "distance": 6.618
+    },
+    {
+      "subject": 120,
+      "relation": "closest_to",
+      "object": 6,
+      "distance": 0.013
+    }
+  ],
+  "candidates": 11
+}
