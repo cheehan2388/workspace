@@ -9,3 +9,6 @@ build/
 install/
 log/
 .env
+
+# Its own repo: https://github.com/cheehan2388/scene_graph
+scene_graph/
